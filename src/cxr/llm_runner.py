@@ -56,7 +56,7 @@ def examples():
     return files
 
 
-def setup(cond, out):
+def setup(cond, out, need_pass0=True):
     """Returns (first message text, image files, kind, required function, practice(cmd builder), evaluate(cmd))."""
     log = str(out / "practice_log.jsonl")
     tag = f"api_r{out.name.split('_r')[-1]}"
@@ -79,7 +79,7 @@ def setup(cond, out):
     if cond == "G":
         if not Path("astra/head/features.npz").exists():
             print(sh(["cxr.head", "features"]))
-        pass0 = sh(["cxr.head", "practice", "--log", log])
+        pass0 = sh(["cxr.head", "practice", "--log", log]) if need_pass0 else ""
         def practice(f):
             return sh(["cxr.head", "practice", "--head", f, "--log", log])
         def evaluate(f):
@@ -88,10 +88,11 @@ def setup(cond, out):
     if cond in "EH":
         if not Path("astra/edit/features.npz").exists():
             print(sh(["cxr.edit", "features"]))
-        print(sh(["cxr.edit", "export"]))
         rep = ["--report"] if cond == "H" else []
-        pass0 = sh(["cxr.edit", "practice", "--log", log] + rep)
-        fc = Path("astra/edit/resnet50_fc.txt").read_text()
+        if need_pass0:
+            print(sh(["cxr.edit", "export"]))
+        pass0 = sh(["cxr.edit", "practice", "--log", log] + rep) if need_pass0 else ""
+        fc = Path("astra/edit/resnet50_fc.txt").read_text() if need_pass0 else ""
         prompt = "astra/PROMPT_H_edit_report.md" if cond == "H" else "astra/PROMPT_E_edit.md"
         def practice(f):
             return sh(["cxr.edit", "practice", "--edit", f, "--log", log] + rep)
@@ -138,13 +139,28 @@ def main(argv=None):
     ap.add_argument("--max_turns", type=int, default=30, help="safety cap on API calls (passes + protocol replies)")
     ap.add_argument("--keep_chars", type=int, default=60000)
     ap.add_argument("--head_lines", type=int, default=40)
+    ap.add_argument("--rescore", action="store_true", help="score an existing FINAL file again (no API call)")
     a = ap.parse_args(argv)
+    out = Path("api_runs") / f"{a.condition}_r{a.run}"
+    if a.rescore:
+        run = json.loads((out / "run.json").read_text())
+        log = out / "practice_log.jsonl"
+        passes = sum(1 for _ in open(log)) if log.exists() else 0
+        _, _, _, _, evaluate = setup(a.condition, out, need_pass0=False)
+        run["scoring_output"] = [sh(c) for c in evaluate(str(out / "final.py"))]
+        for t in run["scoring_output"]:
+            print(t)
+        if a.condition in "BDF" and passes and not Path(f"results/written__search{passes}.json").exists():
+            print(sh(["cxr.written", "search", "--reps", "100", "--passes", str(passes)]))
+        run["scoring_ok"] = not any("Traceback" in t or "Error" in t for t in run["scoring_output"])
+        (out / "run.json").write_text(json.dumps(run, indent=2))
+        print(f"[{out}] rescored: ok={run['scoring_ok']}")
+        return
     if not a.model:
         raise SystemExit("set ASTRA_MODEL (the exact API model id) or pass --model")
     from openai import OpenAI
     client = OpenAI()
 
-    out = Path("api_runs") / f"{a.condition}_r{a.run}"
     if (out / "run.json").exists():
         raise SystemExit(f"{out} already finished; use another --run number")
     out.mkdir(parents=True, exist_ok=True)
@@ -203,7 +219,7 @@ def main(argv=None):
                wall_seconds=round(time.time() - t0, 1), calls=calls,
                tokens=dict(input=sum(c["input_tokens"] or 0 for c in calls), output=sum(c["output_tokens"] or 0 for c in calls),
                            reasoning=sum(c["reasoning_tokens"] or 0 for c in calls)),
-               scoring_output=scored)
+               scoring_output=scored, scoring_ok=bool(scored) and not any("Traceback" in t or "Error" in t for t in scored))
     (out / "run.json").write_text(json.dumps(run, indent=2))
     print(f"[{out}] finished={run['finished']} passes={passes} tokens={run['tokens']} wall={run['wall_seconds']} s")
 

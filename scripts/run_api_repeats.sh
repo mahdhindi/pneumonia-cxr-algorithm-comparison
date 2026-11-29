@@ -6,11 +6,19 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH="src:${PYTHONPATH:-}"
+RAW="${RAW:-data/raw}"
+[ -f data/cache/images_224.npy ] || python -m cxr.prepare_data --source "$RAW" --out data --seed 42 --img_size 224
+CKPT="runs/resnet50__abl-none__frac-1__seed-42/best.pt"
+case " ${CONDITIONS:-A C B D G E H} " in *" E "*|*" H "*)
+  [ -f "$CKPT" ] || python -m cxr.train --model resnet50 --seed 42 --epochs 12 --img_size 224 --results results/retrain ;; esac
 CONDITIONS="${CONDITIONS:-A C B D G E H}"
 RUNS="${RUNS:-1 2 3}"
 for C in $CONDITIONS; do
   for R in $RUNS; do
-    [ -f "api_runs/${C}_r${R}/run.json" ] && { echo "skip ${C} run ${R} (done)"; continue; }
+    if [ -f "api_runs/${C}_r${R}/run.json" ]; then
+      if grep -q '"scoring_ok": true' "api_runs/${C}_r${R}/run.json"; then echo "skip ${C} run ${R} (done)"; continue; fi
+      [ -f "api_runs/${C}_r${R}/final.py" ] && { python -m cxr.llm_runner --condition "$C" --run "$R" --rescore; continue; }
+    fi
     rm -rf "api_runs/${C}_r${R}"
     python -m cxr.llm_runner --condition "$C" --run "$R" || echo "!! ${C} run ${R} failed; re-run the script to retry it"
   done
