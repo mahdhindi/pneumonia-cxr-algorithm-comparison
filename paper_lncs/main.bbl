@@ -1,7 +1,12 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\urlprefix}{URL }
 \providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{ahmed2026}
+Ahmed, N.S.: Can an {LLM} actually reason and program about neural network's
+  weights or is it just memorization on steroids? {E}xploring ``weight-space
+  programming''. arXiv preprint arXiv:2611.08070 (2026)
 
 \bibitem{bergstra2012}
 Bergstra, J., Bengio, Y.: Random search for hyper-parameter optimization.
@@ -28,6 +33,22 @@ Kermany, D.S., Goldbaum, M., Cai, W., et~al.: Identifying medical diagnoses and
   treatable diseases by image-based deep learning. Cell  \textbf{172}(5),
   1122--1131 (2018)
 
+\bibitem{lindholz2026}
+Lindholz, M., Ruppel, R., Milnik, A., Halskov, S., Eminovic, S., Hamm, C.A.,
+  Schmidt, R., Knupfer, A., Hutter, J., M{\"u}ller, J.P., Dominguez~Aleixo, C.,
+  Nawabi, J., Vogel-Claussen, J., Penzkofer, T.: Weight-space programming for
+  medical imaging: Do we still need training data? arXiv preprint
+  arXiv:2611.12066 (2026)
+
+\bibitem{liu2026}
+Liu, Z., Yang, X.: Computation, not weight access: Large language models as
+  auditors of clinical prediction networks. arXiv preprint arXiv:2611.07847
+  (2026)
+
+\bibitem{nusrat2026}
+Nusrat, H., Nusrat, O.: Weight-space programming for auditing clinical decision
+  networks. arXiv preprint arXiv:2611.05341 (2026)
+
 \bibitem{romeraparedes2024}
 Romera-Paredes, B., Barekatain, M., Novikov, A., et~al.: Mathematical
   discoveries from program search with large language models. Nature
@@ -44,5 +65,9 @@ Takehi, R., Teoh, J., Zhang, A., Khattab, O.: Sparks of weight-space
   CSAIL blog post (not peer-reviewed),
   \url{https://rikiyat.github.io/blog/weight-space-programming/} (2026),
   accessed November 2026
+
+\bibitem{varam2026}
+Varam, D., Aminosharieh~Najafi, T., Atienza, D.: Mixed signals: Weight-space
+  programming for {EEG} and {ECG}. arXiv preprint arXiv:2611.13758 (2026)
 
 \end{thebibliography}
