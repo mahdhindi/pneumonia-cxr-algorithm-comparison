@@ -9,3 +9,4 @@ imagehash
 matplotlib
 tqdm
 kaggle
+openai>=1.40
