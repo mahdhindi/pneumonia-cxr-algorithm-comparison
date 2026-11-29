@@ -33,10 +33,11 @@ done
 
 # item 5: paired bootstraps. Needs the SAME fine-tuned ResNet-50 the H edit was written for.
 CKPT="runs/resnet50__abl-none__frac-1__seed-42/best.pt"
-if [ ! -f astra/edit/features.npz ]; then
-  if [ -f "$CKPT" ]; then python -m cxr.edit features
-  else echo "!! $CKPT not found: copy it from Drive (the checkpoint used for E/H), then re-run. Skipping the bootstrap."; fi
-fi
+# The original checkpoint was not saved. Retrain it with the same seed and settings (~5 min), then check whether
+# it reproduces the original: the unedited model scored test AUROC 0.966 on all 618 images (0.954 on the scoring half).
+[ -f "$CKPT" ] || python -m cxr.train --model resnet50 --seed 42 --epochs 12 --img_size 224 --results results/retrain
+[ -f astra/edit/features.npz ] || python -m cxr.edit features | tee results/fady_checkpoint_check.txt
+echo ">> original unedited model: test AUROC 0.966 (all 618). If the line above differs, the retrained checkpoint is not identical."
 [ -f astra/edit/features.npz ] && { [ -f results/fady_bootstrap.md ] || python -m cxr.fady bootstrap; }
 
 # summary
