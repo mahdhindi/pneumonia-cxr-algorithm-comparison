@@ -223,7 +223,10 @@ def cmd_probe782(a):
     lr = logreg_cv(z["val_x"], z["val_y"])
     st = lr["model"].predict_proba(z["test_x"])[:, 1]
     yt = z["test_y"]
-    out = dict(C=lr["C"], cv_auroc=lr["cv_auroc"], test_auroc=auroc(yt, st), test_ci=boot_ci(yt, st))
+    out = dict(C=lr["C"], cv_auroc=lr["cv_auroc"], test_auroc=auroc(yt, st), test_ci=boot_ci(yt, st),
+               features_zero_on_all_training_images=int((np.abs(z["train_x"]).max(0) == 0).sum()))
+    print(f"[probe782] features that are 0 on every training image: {out['features_zero_on_all_training_images']} "
+          "(explains '2,047 features used' in Table 3 if 1)")
     save("probe782", out, "# G linear probe trained on the 782 practice images only (frozen ImageNet ResNet-50)\n\n"
          f"C = {out['C']} (5-fold CV on practice, AUROC {out['cv_auroc']:.3f}); test AUROC {out['test_auroc']:.3f} "
          f"[{out['test_ci'][0]:.3f}, {out['test_ci'][1]:.3f}], n = {len(yt)}\n")
