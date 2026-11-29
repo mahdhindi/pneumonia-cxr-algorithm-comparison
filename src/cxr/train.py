@@ -36,7 +36,7 @@ from .seed import make_generator, set_seed, worker_init_fn
 
 def run_name(a) -> str:
     extra = ("" if a.resize == "pad" else f"__{a.resize}") + ("" if a.split == "patient" else f"__{a.split}split") \
-        + (("__" + a.tag) if a.tag else "")
+        + ("" if getattr(a, "train_pool", "train") == "train" else "__practicepool") + (("__" + a.tag) if a.tag else "")
     return f"{a.model}__abl-{a.ablation}__frac-{a.train_fraction:g}__seed-{a.seed}{extra}"
 
 
@@ -114,6 +114,9 @@ def main(argv=None):
     ap.add_argument("--hflip", action="store_true")
     ap.add_argument("--no_amp", action="store_true")
     ap.add_argument("--num_workers", type=int, default=2)
+    ap.add_argument("--train_pool", choices=["train", "practice"], default="train",
+                    help="practice = data-matched rival: train only on the 782 practice (validation) images, "
+                         "split by patient 80/20 into fitting and checkpoint-selection parts")
     ap.add_argument("--tag", default="")
     a = ap.parse_args(argv)
 
@@ -134,6 +137,12 @@ def main(argv=None):
           f"test {leak['test']['with_patient_in_train']}/{leak['test']['n']} images share a patient with train")
     tr = subsample_train(df[df["split"] == "train"], a.train_fraction, a.seed)
     va, te = df[df["split"] == "val"], df[df["split"] == "test"]
+    if a.train_pool == "practice":
+        # data-matched rival: only the practice images the LLM got feedback on; patients split 80/20
+        pats = np.array(sorted(va.patient_key.unique()))
+        hold = set(np.random.default_rng(a.seed).permutation(pats)[: max(1, len(pats) // 5)])
+        tr, va = va[~va.patient_key.isin(hold)], va[va.patient_key.isin(hold)]
+        print(f"[{name}] train_pool=practice: fit on {len(tr)} practice images, checkpoint on {len(va)}")
     abl = None if a.ablation == "none" else a.ablation
     ds_tr = CachedCXR(images, tr, build_transform(a.img_size, True, abl, a.hflip))
     ds_va = CachedCXR(images, va, build_transform(a.img_size, False, abl))
