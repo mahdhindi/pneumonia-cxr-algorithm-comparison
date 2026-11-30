@@ -33,14 +33,14 @@
 \newlabel{tab:main}{{2}{6}{Small CNN (5,569 parameters), official test folder ($n{=}618$), test AUROC. GPT-6 Astra: one chat (F: three chats, mean\,$\pm $\,SD). GPT-6.2 Astra: three API runs, mean\,$\pm $\,sample SD and individual values. Random rows: median [5th--95th percentile] over 100 searches}{table.1.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Results}{6}{section.1.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Writing a CNN from scratch}{6}{subsection.1.4.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Ablation over what the LLM receives (GPT-6 Astra chat runs; test AUROC, $n{=}618$). Example images add 0.08 (C vs.\ A); practice scores add 0.22 (B vs.\ A); images on top of practice add 0.01 (D vs.\ B); the channel report adds a further 0.11 (F vs.\ D). The GPT-6.2 API runs (Table~\ref {tab:main}) follow the same order with smaller steps.}}{7}{figure.1.2}\protected@file@percent }
-\newlabel{fig:ladder}{{2}{7}{Ablation over what the LLM receives (GPT-6 Astra chat runs; test AUROC, $n{=}618$). Example images add 0.08 (C vs.\ A); practice scores add 0.22 (B vs.\ A); images on top of practice add 0.01 (D vs.\ B); the channel report adds a further 0.11 (F vs.\ D). The GPT-6.2 API runs (Table~\ref {tab:main}) follow the same order with smaller steps}{figure.1.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces What the LLM needs (test AUROC, $n{=}618$). Circles: GPT-6 Astra chat runs; squares: GPT-6.2 Astra API runs (large marker: mean; bar: $\pm $1 SD; small markers: individual runs). Grey: matched random search with the same number of evaluations (median to 95th percentile, for the GPT-6.2 runs' evaluation counts; GPT-6's are similar). Both models follow the same order, zero-shot $<$ images $<$ practice scores $<$ channel report, with smaller steps for GPT-6.2. Dashed and dotted lines: rivals without an LLM (Tables~\ref {tab:main} and~\ref {tab:rivals}).}}{7}{figure.1.2}\protected@file@percent }
+\newlabel{fig:ladder}{{2}{7}{What the LLM needs (test AUROC, $n{=}618$). Circles: GPT-6 Astra chat runs; squares: GPT-6.2 Astra API runs (large marker: mean; bar: $\pm $1 SD; small markers: individual runs). Grey: matched random search with the same number of evaluations (median to 95th percentile, for the GPT-6.2 runs' evaluation counts; GPT-6's are similar). Both models follow the same order, zero-shot $<$ images $<$ practice scores $<$ channel report, with smaller steps for GPT-6.2. Dashed and dotted lines: rivals without an LLM (Tables~\ref {tab:main} and~\ref {tab:rivals})}{figure.1.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Non-LLM rivals given the same information}{7}{subsection.1.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Pretrained features: writing and editing a last layer}{7}{subsection.1.4.3}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Non-LLM rivals for F, given the same images and the same kind of channel statistics (test AUROC, $n{=}618$). Fixed banks use the conv1 geometry of the small CNN (256 features); readouts are fitted on the 782 practice images only; the selection rule uses no gradients.}}{8}{table.1.3}\protected@file@percent }
 \newlabel{tab:rivals}{{3}{8}{Non-LLM rivals for F, given the same images and the same kind of channel statistics (test AUROC, $n{=}618$). Fixed banks use the conv1 geometry of the small CNN (256 features); readouts are fitted on the 782 practice images only; the selection rule uses no gradients}{table.1.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Last layers on frozen and fine-tuned ResNet-50 features (test AUROC). G is scored on the full test folder ($n{=}618$); E and H on the 312-image scoring half. GPT-6 chat runs used the original fine-tuned checkpoint; GPT-6.2 API runs used a retrained checkpoint (same seed and settings, not bit-identical).}}{8}{table.1.4}\protected@file@percent }
 \newlabel{tab:resnet}{{4}{8}{Last layers on frozen and fine-tuned ResNet-50 features (test AUROC). G is scored on the full test folder ($n{=}618$); E and H on the 312-image scoring half. GPT-6 chat runs used the original fine-tuned checkpoint; GPT-6.2 API runs used a retrained checkpoint (same seed and settings, not bit-identical)}{table.1.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Pretrained features: writing and editing a last layer}{8}{subsection.1.4.3}\protected@file@percent }
 \citation{lindholz2026}
 \citation{ahmed2026}
 \citation{varam2026}
@@ -56,9 +56,9 @@
 \bibcite{repo}{5}
 \bibcite{kermany2018}{6}
 \bibcite{lindholz2026}{7}
-\bibcite{liu2026}{8}
 \@writefile{toc}{\contentsline {subsubsection}{Acknowledgments.}{10}{section*.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{Disclosure of Interests.}{10}{section*.4}\protected@file@percent }
+\bibcite{liu2026}{8}
 \bibcite{nusrat2026}{9}
 \bibcite{romeraparedes2024}{10}
 \bibcite{singh2024}{11}

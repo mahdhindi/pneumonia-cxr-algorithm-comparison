@@ -251,8 +251,8 @@ At $P{=}0.5$ the LLM-written networks, like the trained ones, have high sensitiv
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{project_ladder.pdf}
-\caption{Ablation over what the LLM receives (GPT-6 Astra chat runs; test AUROC, $n{=}618$). Example images add 0.08 (C vs.\ A); practice scores add 0.22 (B vs.\ A); images on top of practice add 0.01 (D vs.\ B); the channel report adds a further 0.11 (F vs.\ D). The GPT-6.2 API runs (Table~\ref{tab:main}) follow the same order with smaller steps.}
+\includegraphics[width=\textwidth]{ladder_both.pdf}
+\caption{What the LLM needs (test AUROC, $n{=}618$). Circles: GPT-6 Astra chat runs; squares: GPT-6.2 Astra API runs (large marker: mean; bar: $\pm$1 SD; small markers: individual runs). Grey: matched random search with the same number of evaluations (median to 95th percentile, for the GPT-6.2 runs' evaluation counts; GPT-6's are similar). Both models follow the same order, zero-shot $<$ images $<$ practice scores $<$ channel report, with smaller steps for GPT-6.2. Dashed and dotted lines: rivals without an LLM (Tables~\ref{tab:main} and~\ref{tab:rivals}).}
 \label{fig:ladder}
 \end{figure}
 
