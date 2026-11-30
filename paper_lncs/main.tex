@@ -201,7 +201,7 @@ Because the fine-tuned ResNet-50 is already near-perfect on the practice set (AU
 Each condition was first run once by hand in the chat interface of \Astra{} (F three times; one F chat with Claude Fable 5.2, Anthropic).
 For the repeats, a script ran every condition three times through the OpenAI Responses API with \texttt{gpt-6.2-astra} (reasoning effort \texttt{high}): it sends the same prompt and attachments, runs every practice file with the same commands, returns the full output, and scores the FINAL file once.
 The full history is resent each turn; in G and H, practice outputs older than the newest are shortened to their first 40 lines to fit the context.
-The 21 API runs used 9.2\,M input and 0.48\,M output tokens; transcripts, weight files, logs, model identifiers and token counts are public~\cite{repo}.
+The 24 API runs used 15.3\,M input and 0.53\,M output tokens; transcripts, weight files, logs, model identifiers and token counts are public~\cite{repo}.
 Each chat or API run started fresh, with no access to earlier runs.
 
 \noindent\textbf{Implementation details.}
@@ -252,7 +252,7 @@ At $P{=}0.5$ the LLM-written networks, like the trained ones, have high sensitiv
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{ladder_both.pdf}
-\caption{What the LLM needs (test AUROC, $n{=}618$). Circles: GPT-6 Astra chat runs; squares: GPT-6.2 Astra API runs (large marker: mean; bar: $\pm$1 SD; small markers: individual runs). Grey: matched random search with the same number of evaluations (median to 95th percentile, for the GPT-6.2 runs' evaluation counts; GPT-6's are similar). Both models follow the same order, zero-shot $<$ images $<$ practice scores $<$ channel report, with smaller steps for GPT-6.2. Dashed and dotted lines: rivals without an LLM (Tables~\ref{tab:main} and~\ref{tab:rivals}).}
+\caption{What the LLM needs (test AUROC, $n{=}618$). Circles: GPT-6 Astra chat runs; squares: GPT-6.2 Astra API runs (large marker: mean; bar: $\pm$1 SD; small markers: individual runs). Grey: matched random search with the same number of evaluations (median to 95th percentile, for the GPT-6.2 runs' evaluation counts; GPT-6's are similar). Both models follow the same order, zero-shot $<$ images $<$ practice scores $<$ channel report, with smaller steps for GPT-6.2. Lower rows: rivals without an LLM (Tables~\ref{tab:main} and~\ref{tab:rivals}); ``same CNN'' is the 5,569-parameter network the LLM writes, trained instead by gradient descent. Dotted lines carry the single-value rivals up to the LLM rows.}
 \label{fig:ladder}
 \end{figure}
 
@@ -320,9 +320,16 @@ Re-trained on the 306 practice images & 0.985 [0.974, 0.995] & 0.982 & 2,048 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{resnet_both.pdf}
+\caption{Writing and editing a ResNet-50 last layer (test AUROC; values from Table~\ref{tab:resnet}). (a) Frozen ImageNet features, full test folder ($n{=}618$); grey bars: 95\% bootstrap intervals. (b) Fine-tuned network, 312-image scoring half; hollow diamonds are the non-LLM references for the checkpoint each set of runs started from (blue: original, orange: retrained). Squares: GPT-6.2 mean $\pm$1 SD with individual runs. With the feature report (H) every run improves on its unedited network, but re-training the layer on the same images does as well or better.}
+\label{fig:resnet}
+\end{figure}
+
 \subsection{Pretrained features: writing and editing a last layer}
 \noindent\textbf{G: writing a layer on frozen features.}
-The GPT-6 chat wrote a layer with 26 hand-picked features (weights $+4$, $-2$, $\pm1$, $\pm0.5$, $-0.25$) and reached 0.902; the three GPT-6.2 runs reached 0.903\,$\pm$\,0.007 with 29--71 features (Table~\ref{tab:resnet}).
+The GPT-6 chat wrote a layer with 26 hand-picked features (weights $+4$, $-2$, $\pm1$, $\pm0.5$, $-0.25$) and reached 0.902; the three GPT-6.2 runs reached 0.903\,$\pm$\,0.007 with 29--71 features (Table~\ref{tab:resnet}, Fig.~\ref{fig:resnet}a).
 All four beat every matched random search (maximum 0.800), and the chat run beat the mechanical selection rule in a paired bootstrap ($+0.019$ [$+0.006$, $+0.032$]); every GPT-6.2 run also scored above it.
 A trained probe reached 0.947 on the training set and 0.928 on the 782 practice images alone: with 2,048 unnamed features the LLM can only shortlist a few dozen that separate on practice images, whereas training uses them jointly.
 
@@ -330,7 +337,7 @@ A trained probe reached 0.947 on the training set and 0.928 on the 782 practice 
 With scores only (E), the LLM could only move the operating point: in all four runs AUROC changed by at most 0.001, and moving the threshold alone gave similar balanced accuracy (GPT-6: 0.914 vs.\ 0.814 for the edit; GPT-6.2: 0.898 vs.\ 0.895--0.911).
 With the feature report (H), the GPT-6 chat replaced the trained layer with $\pm1$ votes on 49 features plus a bias of $-2$, and AUROC rose from 0.954 to 0.976; re-training the layer by logistic regression on the same 306 practice images reached 0.985.
 The original checkpoint was not kept; applied to the retrained checkpoint, the same edit still improved it ($0.965\to0.977$; paired difference $+0.011$ [$+0.005$, $+0.019$]).
-The three GPT-6.2 runs, each starting from that retrained checkpoint, wrote layers with 84--118 features and raised AUROC from 0.965 to 0.978\,$\pm$\,0.004 (0.977, 0.982, 0.974); re-training on the same images reached 0.982, which one run matched.
+The three GPT-6.2 runs, each starting from that retrained checkpoint, wrote layers with 84--118 features and raised AUROC from 0.965 to 0.978\,$\pm$\,0.004 (0.977, 0.982, 0.974; Fig.~\ref{fig:resnet}b); re-training on the same images reached 0.982, which one run matched.
 
 \subsection{Shortcut check}
 On this collection, image size alone separates the classes: the original height scores 0.921 and the original width 0.952 on the test folder, and the share of black-bar padding 0.877 on the practice set but only 0.703 on the test folder.
