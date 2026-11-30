@@ -312,10 +312,11 @@ Linear probe, 4,424 training images & \multicolumn{2}{c}{0.947 [0.926, 0.963]} &
 Unedited & 0.954 & 0.965 & 2,048 \\
 Threshold moved (Youden) & 0.954 & 0.965 & 2,048 \\
 E\; LLM edit, scores only & 0.954 & 0.965\,$\pm$\,0.001 & 2,048 \\
-\textbf{H\; LLM edit, + feature report} & \textbf{0.976} [0.959, 0.990] & \todo{H API runs} & 49 \\
-Re-trained on the 306 practice images & 0.985 [0.974, 0.995] & \todo{} & 2,048 \\
+\textbf{H\; LLM edit, + feature report} & \textbf{0.976} [0.959, 0.990] & \textbf{0.978\,$\pm$\,0.004} & 49; 84--118 \\
+Re-trained on the 306 practice images & 0.985 [0.974, 0.995] & 0.982 & 2,048 \\
 \bottomrule
-\multicolumn{4}{@{}l}{$^{a}$One feature is zero on every training image. E (GPT-6.2): 0.965, 0.966, 0.965.}
+\multicolumn{4}{@{}l}{$^{a}$One feature is zero on every training image.}\\
+\multicolumn{4}{@{}l}{GPT-6.2 runs. G: 0.899, 0.900, 0.911; E: 0.965, 0.966, 0.965; H: 0.977, 0.982, 0.974.}
 \end{tabular}
 \end{table}
 
@@ -329,7 +330,7 @@ A trained probe reached 0.947 on the training set and 0.928 on the 782 practice 
 With scores only (E), the LLM could only move the operating point: in all four runs AUROC changed by at most 0.001, and moving the threshold alone gave similar balanced accuracy (GPT-6: 0.914 vs.\ 0.814 for the edit; GPT-6.2: 0.898 vs.\ 0.895--0.911).
 With the feature report (H), the GPT-6 chat replaced the trained layer with $\pm1$ votes on 49 features plus a bias of $-2$, and AUROC rose from 0.954 to 0.976; re-training the layer by logistic regression on the same 306 practice images reached 0.985.
 The original checkpoint was not kept; applied to the retrained checkpoint, the same edit still improved it ($0.965\to0.977$; paired difference $+0.011$ [$+0.005$, $+0.019$]).
-\todo{GPT-6.2 H runs: mean, SD, individual values; paired bootstrap vs unedited}
+The three GPT-6.2 runs, each starting from that retrained checkpoint, wrote layers with 84--118 features and raised AUROC from 0.965 to 0.978\,$\pm$\,0.004 (0.977, 0.982, 0.974); re-training on the same images reached 0.982, which one run matched.
 
 \subsection{Shortcut check}
 On this collection, image size alone separates the classes: the original height scores 0.921 and the original width 0.952 on the test folder, and the share of black-bar padding 0.877 on the practice set but only 0.703 on the test folder.
@@ -340,7 +341,7 @@ Mean edge strength, the LLM's main cue, also differs with image size, so part of
 % =====================================================================
 \section{Discussion and Conclusion}
 On a medical task with no written rules, an LLM can write a working classifier's weights by reasoning, and the result is reproducible across runs, model versions and a second LLM.
-With feedback on its own network it beats random search given the same budget, a mechanical selection rule on frozen features, and gradient training of the same CNN on the same 782 practice images.
+With feedback on its own network it beats random search given the same budget, a mechanical selection rule on frozen features, and gradient training of the same CNN on the same 782 practice images, and it improves a fine-tuned ResNet-50 in all four H runs.
 It does not beat gradient training on the full training set, and, more tellingly, it does not beat a fixed edge-filter bank read out by a selection rule.
 The LLM's contribution here is a good choice of feature, not a better way of setting weights.
 Newer models need less feedback (GPT-6.2 starts far above chance), which narrows the gap that the reports close.
