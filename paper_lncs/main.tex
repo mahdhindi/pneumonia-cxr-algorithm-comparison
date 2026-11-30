@@ -75,7 +75,7 @@ LLM-driven program search has produced verified results in mathematics~\cite{rom
 \noindent\textbf{Weight-space programming in medicine.}
 Several preprints followed the report within weeks.
 Lindholz et al.~\cite{lindholz2026} had two LLMs, including \Astra, write a small CNN in one reply from medical knowledge alone, on six MedMNIST tasks at $28\times28$ pixels (including PneumoniaMNIST, derived from the same Kermany collection) and one MRI task; the LLM-written networks were above chance but below the same network trained on 256 labels.
-Their setting has no practice feedback, no random-search baseline and no pretrained network, and the prompt named the dataset and its classes.
+Their setting has no practice feedback, no random-search baseline and no pretrained network, and the prompt named the dataset and its classes but did not describe the images.
 Varam et al.~\cite{varam2026} applied the idea to EEG and ECG: with a few practice subjects and feedback, an LLM wrote an EEG classifier from zeros that matched gradient training on more subjects, but no LLM improved an already well-trained network.
 Other work uses LLMs to audit and repair small clinical decision networks from their weights~\cite{nusrat2026,liu2026}, and a critique finds that LLMs' readings of weights often rest on recognising familiar datasets~\cite{ahmed2026}.
 None of these studies varies what feedback the LLM receives on a medical image task, or compares it with non-LLM methods given the same information.
@@ -356,7 +356,7 @@ A possible benefit, not tested here, is legibility: every weight comes with a st
 
 \noindent\textbf{Relation to prior medical results.}
 Lindholz et al.~\cite{lindholz2026} report a knowledge-only \Astra{} network at AUROC 0.854 on PneumoniaMNIST, whereas our zero-shot condition is at 0.519 (GPT-6) and 0.637 (GPT-6.2).
-The settings differ: their prompt named the dataset, whereas ours described the task and classes (normal vs.\ pneumonia in children aged one to five) but never named the dataset or its source; their images are $28\times28$, ours $224\times224$ with padding; and they score the MedMNIST test split.
+The settings differ: their prompt named the dataset but did not describe the images, whereas ours described the task, classes (normal vs.\ pneumonia in children aged one to five) and image preparation but never named the dataset or its source; their images are $28\times28$, ours $224\times224$ with padding; and they score the MedMNIST test split.
 They also note that exposure of public MedMNIST data during LLM training cannot be excluded, consistent with the critique that LLMs lean on familiar datasets~\cite{ahmed2026}.
 Varam et al.~\cite{varam2026} found that no LLM improved a well-trained EEG network; our edit H did improve a fine-tuned ResNet-50, but with a per-feature report and practice feedback drawn from the test collection, conditions their setting did not provide.
 
