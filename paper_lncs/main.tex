@@ -356,7 +356,7 @@ A possible benefit, not tested here, is legibility: every weight comes with a st
 
 \noindent\textbf{Relation to prior medical results.}
 Lindholz et al.~\cite{lindholz2026} report a knowledge-only \Astra{} network at AUROC 0.854 on PneumoniaMNIST, whereas our zero-shot condition is at 0.519 (GPT-6) and 0.637 (GPT-6.2).
-The settings differ: their prompt named the dataset and its classes, ours withheld both; their images are $28\times28$, ours $224\times224$ with padding; and they score the MedMNIST test split.
+The settings differ: their prompt named the dataset, whereas ours described the task and classes (normal vs.\ pneumonia in children aged one to five) but never named the dataset or its source; their images are $28\times28$, ours $224\times224$ with padding; and they score the MedMNIST test split.
 They also note that exposure of public MedMNIST data during LLM training cannot be excluded, consistent with the critique that LLMs lean on familiar datasets~\cite{ahmed2026}.
 Varam et al.~\cite{varam2026} found that no LLM improved a well-trained EEG network; our edit H did improve a fine-tuned ResNet-50, but with a per-feature report and practice feedback drawn from the test collection, conditions their setting did not provide.
 
